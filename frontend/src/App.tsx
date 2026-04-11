@@ -37,8 +37,15 @@ function App() {
         <button
           onClick={() => {
             fetch('/api/')
-              .then((res) => res.json() as Promise<{ name: string }>)
+              .then((res) => {
+                if (!res.ok) throw new Error('API error');
+                return res.json() as Promise<{ name: string }>;
+              })
               .then((data) => setName(data.name))
+              .catch((err) => {
+                console.error('Failed to fetch name:', err);
+                setName('Error loading name');
+              });
           }}
           aria-label='get name'
         >
@@ -56,3 +63,4 @@ function App() {
 }
 
 export default App
+
