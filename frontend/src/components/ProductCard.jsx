@@ -6,6 +6,7 @@ function ProductCard({ product }) {
 
   const handleAddToCart = () => {
     setIsAdded(true);
+    onAddToCart?.();
     setTimeout(() => setIsAdded(false), 2000);
   };
 
