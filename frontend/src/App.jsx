@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import ProductCard from './components/ProductCard'
 import './App.css'
 
