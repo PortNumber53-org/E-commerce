@@ -90,7 +90,7 @@ function App() {
             <h3 className="section-title">Featured Products</h3>
             <div className="products-grid">
               {filteredProducts.map(product => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} onAddToCart={() => setCart(prev => prev + 1)} />
               ))}
             </div>
           </section>
