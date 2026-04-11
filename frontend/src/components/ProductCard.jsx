@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './ProductCard.css';
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   const [isAdded, setIsAdded] = useState(false);
 
   const handleAddToCart = () => {
