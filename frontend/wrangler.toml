@@ -1,6 +1,10 @@
 name = "e-commerce-frontend"
-compatibility_date = "2024-01-01"
+compatibility_date = "2024-09-23"
 
 # Cloudflare Pages configuration
 pages_build_output_dir = "dist"
+
+# Serve static assets via ASSETS binding
+[assets]
+directory = "dist"
 
