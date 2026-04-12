@@ -8,3 +8,9 @@ pages_build_output_dir = "dist"
 [assets]
 directory = "dist"
 
+# D1 Database binding for settings
+[[d1_databases]]
+binding = "DB"
+database_name = "e-commerce-settings"
+database_id = "local-e-commerce-settings"
+
