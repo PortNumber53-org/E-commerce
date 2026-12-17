@@ -1,13 +1,17 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './ProductCard.css';
 
 function ProductCard({ product, onAddToCart }) {
   const [isAdded, setIsAdded] = useState(false);
+  const addedTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(addedTimer.current), []);
 
   const handleAddToCart = () => {
     setIsAdded(true);
     onAddToCart?.();
-    setTimeout(() => setIsAdded(false), 2000);
+    clearTimeout(addedTimer.current);
+    addedTimer.current = setTimeout(() => setIsAdded(false), 2000);
   };
 
   return (
